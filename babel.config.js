@@ -11,9 +11,6 @@ module.exports = function (api) {
           extensions: ['.ios.js', '.android.js', '.js', '.ts', '.tsx', '.json'],
         },
       ],
-      // NOTE: Do NOT add 'react-native-reanimated/plugin' here.
-      // babel-preset-expo (SDK 51) auto-detects and adds it.
-      // Adding it manually causes "Duplicate plugin" crash (Image 5 error).
     ],
   };
 };
