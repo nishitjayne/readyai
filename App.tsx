@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { Gabarito_500Medium } from '@expo-google-fonts/gabarito/500Medium'
 import { Gabarito_700Bold } from '@expo-google-fonts/gabarito/700Bold'
-import { Gabarito_800ExtraBold } from '@expo-google-fonts/gabarito/800ExtraBold'
+import { Shrikhand_400Regular } from '@expo-google-fonts/shrikhand/400Regular'
 import { useFonts } from 'expo-font'
 import { StatusBar } from 'expo-status-bar'
 import { useEffect, useState } from 'react'
@@ -19,7 +19,7 @@ export type Answer = { id: string; text: string; seconds: number; /** the points
 export type Past = { stars: Record<string, number>; days: string[] }
 
 export default function App() {
-  const [fonts] = useFonts({ medium: Gabarito_500Medium, bold: Gabarito_700Bold, heavy: Gabarito_800ExtraBold })
+  const [fonts] = useFonts({ medium: Gabarito_500Medium, bold: Gabarito_700Bold, show: Shrikhand_400Regular })
   const [past, setPast] = useState<Past>()
   const [answer, setAnswer] = useState<Answer>()
   const [where, go] = useWhere()
@@ -36,7 +36,7 @@ export default function App() {
   }
   return (
     <SafeAreaProvider>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <SafeAreaView style={{ flex: 1, backgroundColor: ink.page }}>
         <ScrollView key={where} contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled">
           {q && screen === 'answer' ? <Practice q={q} back={() => go('')} done={(text, seconds) => { keep({ id: q.id, text, seconds, said: covered(q, text) }); go(`result/${q.id}`, true) }} />

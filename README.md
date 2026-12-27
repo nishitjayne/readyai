@@ -1,10 +1,10 @@
 # Ready!
 
-Interview practice, out loud. Mike the microphone asks a real question, you answer by speaking or typing, and he shows which points of a good answer you covered and which one you forgot.
+Interview practice, out loud, on a small stage. Mike the microphone asks a real question, you answer by speaking or typing, and he shows which points of a good answer you covered and which one you forgot.
 
 - Twelve questions in three groups: screens, systems, and you.
 - Each question has five points, the reason each one matters, and one good answer you can listen to.
-- Up to three stars per question. One star opens the next question.
+- Every question is a ticket worth up to three stars. One star opens the next question, and each star lights a bulb in the sign over the stage.
 - Pace, length and filler words, when you speak.
 - No account, no server, no paid AI. Answers and stars stay on the device.
 
@@ -29,6 +29,7 @@ Expo and React Native, so one code runs on Android, iOS and the web.
 | `src/ear.ts` | turns speech into text where the browser can |
 | `src/path.tsx`, `practice.tsx`, `result.tsx` | the three screens |
 | `src/look.tsx` | colours, buttons, stars and Mike |
+| `src/stage.tsx` | the theatre: curtains, the sign with its bulbs, confetti |
 
 **Speaking.** In the browser it uses the browser's own speech service (in Chrome that is Google's). In the phone app you use the microphone on the keyboard.
 

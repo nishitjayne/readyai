@@ -6,7 +6,7 @@ import { after, before, test } from 'node:test'
 import { chromium, type Browser, type Page } from 'playwright-core'
 import { questions } from '../src/questions.ts'
 
-const types: Record<string, string> = { html: 'text/html', js: 'text/javascript', svg: 'image/svg+xml', png: 'image/png', ttf: 'font/ttf' }
+const types: Record<string, string> = { html: 'text/html', js: 'text/javascript', svg: 'image/svg+xml', png: 'image/png', ttf: 'font/ttf', webp: 'image/webp' }
 const server = http.createServer((q, r) => {
   const file = `dist${new URL(q.url!, 'http://x').pathname}`
   const found = existsSync(file) && !file.endsWith('/') ? file : 'dist/index.html'
@@ -46,6 +46,7 @@ test('a full practice: answer, stars, the next question opens, all kept after a 
   await page.reload()
   assert.notEqual(await button(page, /^Question 2/).getAttribute('aria-disabled'), 'true')
   await page.getByText('3 of 36').waitFor()
+  assert.equal(await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('[role=banner] [aria-hidden=true] div')].filter((e) => getComputedStyle(e).boxShadow !== 'none').length), 3, 'one bulb is lit for each star')
   assert.deepEqual(wrong, [])
   await page.context().close()
 })
