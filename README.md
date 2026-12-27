@@ -1,70 +1,39 @@
-# Ready! — React Native App
+# Ready!
 
-AI-powered interview practice app built with React Native and Expo. It features a rich, dynamic UI with a Duolingo-style learning path and interactive popovers.
+Interview practice, out loud. Mike the microphone asks a real question, you answer by speaking or typing, and he shows which points of a good answer you covered and which one you forgot.
 
----
+- Twelve questions in three groups: screens, systems, and you.
+- Each question has five points, the reason each one matters, and one good answer you can listen to.
+- Up to three stars per question. One star opens the next question.
+- Pace, length and filler words, when you speak.
+- No account, no server, no paid AI. Answers and stars stay on the device.
 
-## Setup (run these in order, once)
+## Run it
 
-```bash
-# 1. Install all JS dependencies
+```
 npm install
-
-# 2. Generate native android/ and ios/ folders
-npx expo prebuild --clean
-
-# 3a. Run on Android (emulator must be open in Android Studio)
-npm run android
-
-# 3b. Run on iOS (Mac only, Xcode required)
-npx expo run:ios
+npm run web        # in the browser
+npm run android    # on a phone or emulator (first: npx expo prebuild --clean)
+npm run build      # the finished website, in dist/
+npm test           # after a build; needs Edge (Windows) or Chrome
 ```
 
-> **First build takes 5–15 minutes.** Subsequent runs after the native app is installed:
-> ```bash
-> npm run android   # or: npx expo run:ios
-> ```
+## How it is made
 
----
+Expo and React Native, so one code runs on Android, iOS and the web.
 
-## If you hit a build error
+| File | Job |
+| --- | --- |
+| `src/questions.ts` | the questions, their points and the good answers |
+| `src/score.ts` | which points were said, stars, pace, days in a row |
+| `src/ear.ts` | turns speech into text where the browser can |
+| `src/path.tsx`, `practice.tsx`, `result.tsx` | the three screens |
+| `src/look.tsx` | colours, buttons, stars and Mike |
 
-```bash
-# Full clean rebuild
-npm install
-npx expo prebuild --clean
-npm run android
-```
+**Speaking.** In the browser it uses the browser's own speech service (in Chrome that is Google's). In the phone app you use the microphone on the keyboard.
 
----
+**Scoring.** It looks for the words of each point, not the meaning. That is quick, private and free, but it can miss a point said in other words, so you can tick it yourself.
 
-## Screens
+**A new question** is one entry in `src/questions.ts`. The tests check that its good answer earns full marks and does not pass for another question.
 
-| Screen | How to reach it |
-|---|---|
-| Splash | App launch |
-| Welcome | Auto after 2 s |
-| Login | "Let's go" button |
-| Home | Any 10-digit phone + any 6-digit OTP → Continue |
-| Session Result | Tap a question node on path, then click FEEDBACK |
-| Settings | Settings tab in bottom bar |
-| Logout | Settings → Log out |
-
----
-
-## Project Structure
-
-```
-src/
-├── components/ui/          # ReadyLogo — shared across screens
-├── features/
-│   ├── auth/               # Splash · Welcome · Login
-│   ├── home/               # Home + Duolingo-style Path Nodes + Inline Popover
-│   ├── session-result/     # Segmented Tabs + Overlapping Headers
-│   └── settings/           # Profile screen + Promo Card
-├── navigation/             # Root · Auth · Main navigators + types
-├── theme/                  # colors · spacing · typography
-└── mock-data/              # Local JSON (no backend)
-```
-
-See `NOTES.md` for all trade-off decisions and assumptions.
+`npm install` turns on a check before every push: build, types and all tests.

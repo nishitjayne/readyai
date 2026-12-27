@@ -1,20 +1,14 @@
 {
   "expo": {
-    "name": "Ready",
+    "name": "Ready!",
     "slug": "ready-app",
-    "version": "1.0.0",
-    "orientation": "portrait",
+    "version": "2.0.0",
     "userInterfaceStyle": "light",
-    "splash": {
-      "backgroundColor": "#ffffff"
-    },
-    "ios": {
-      "supportsTablet": false,
-      "bundleIdentifier": "com.grapevine.ready"
-    },
-    "android": {
-      "package": "com.grapevine.ready"
-    },
-    "plugins": []
+    "icon": "./public/logo.png",
+    "backgroundColor": "#eef2fa",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.grapevine.ready" },
+    "android": { "package": "com.grapevine.ready" },
+    "web": { "bundler": "metro", "output": "single", "favicon": "./public/logo.png" },
+    "plugins": ["expo-font"]
   }
 }

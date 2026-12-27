@@ -1,7 +1,0 @@
-[
-  { "id": "phonepe",   "name": "PhonePe",   "logoUrl": "https://logo.clearbit.com/phonepe.com"   },
-  { "id": "amazon",    "name": "Amazon",    "logoUrl": "https://logo.clearbit.com/amazon.com"    },
-  { "id": "google",    "name": "Google",    "logoUrl": "https://logo.clearbit.com/google.com"    },
-  { "id": "microsoft", "name": "Microsoft", "logoUrl": "https://logo.clearbit.com/microsoft.com" },
-  { "id": "meta",      "name": "Meta",      "logoUrl": "https://logo.clearbit.com/meta.com"      }
-]

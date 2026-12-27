@@ -1,0 +1,4 @@
+{
+  "outputDirectory": "dist",
+  "rewrites": [{ "source": "/logo", "destination": "/logo.svg" }]
+}
